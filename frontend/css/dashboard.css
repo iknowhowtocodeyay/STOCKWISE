@@ -1,0 +1,308 @@
+/* ==========================================================================
+   StockWise — dashboard-specific styles
+   ========================================================================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Inventory chart
+   -------------------------------------------------------------------------- */
+
+.chart-card .card__header {
+  align-items: center;
+}
+
+.chart-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.chart-total__label {
+  color: var(--text-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chart-total__value {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  display: flex;
+  gap: 10px;
+  height: 300px;
+  padding: 20px 20px 14px;
+}
+
+.chart-loading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.chart > .empty-state {
+  width: 100%;
+  padding: 24px;
+}
+
+.chart__axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 44px;
+  padding-bottom: 36px;
+  color: var(--text-subtle);
+  font-size: 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart__grid {
+  position: absolute;
+  inset: 0 0 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.chart__grid span {
+  width: 100%;
+  border-top: 1px dashed #e9edf2;
+}
+
+.chart__bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 2vw, 18px);
+  padding: 0 8px;
+}
+
+.chart__group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+  min-width: 0;
+}
+
+.chart__bar-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: calc(100% - 36px);
+}
+
+.chart__bar {
+  position: relative;
+  width: min(46px, 82%);
+  min-height: 3px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--green-500);
+  transition: background var(--transition), height 300ms ease;
+}
+
+.chart__bar:hover {
+  background: var(--green-600);
+}
+
+.chart__value {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__label {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 28px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Low stock list
+   -------------------------------------------------------------------------- */
+
+.low-stock-card .card__header {
+  align-items: center;
+}
+
+.low-stock-list {
+  max-height: 312px;
+  overflow-y: auto;
+}
+
+.low-stock-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.low-stock-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.low-stock-list::-webkit-scrollbar-thumb {
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.low-stock-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-bottom: 1px solid #f2f4f7;
+}
+
+.low-stock-item:last-child {
+  border-bottom: none;
+}
+
+.low-stock-item .avatar-initial {
+  border-color: var(--amber-100);
+  background: var(--amber-50);
+  color: var(--amber-700);
+}
+
+.low-stock-item--out .avatar-initial {
+  border-color: var(--red-100);
+  background: var(--red-50);
+  color: var(--red-700);
+}
+
+.low-stock-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.low-stock-item__name {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.low-stock-item__meta {
+  margin-top: 2px;
+  color: var(--text-subtle);
+  font-size: 10.5px;
+}
+
+.low-stock-item__stock {
+  flex-shrink: 0;
+  color: var(--amber-700);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.low-stock-item--out .low-stock-item__stock {
+  color: var(--red-600);
+}
+
+.low-stock-item__stock span {
+  display: block;
+  color: var(--text-subtle);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+.low-stock-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 240px;
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.low-stock-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+.low-stock-empty__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.low-stock-empty h3 {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.low-stock-empty p {
+  max-width: 240px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Recent movements
+   -------------------------------------------------------------------------- */
+
+.recent-movements-card {
+  margin-bottom: 4px;
+}

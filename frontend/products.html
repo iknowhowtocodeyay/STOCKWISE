@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products · StockWise</title>
+  <meta name="description" content="Search, filter and manage stock levels for every product in StockWise.">
+  <meta name="theme-color" content="#0c1a2b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="index.html" aria-label="StockWise dashboard">
+          <span class="brand__mark" aria-hidden="true"><i data-lucide="boxes"></i></span>
+          <span>
+            <span class="brand__name">StockWise</span>
+            <span class="brand__tagline">Inventory control</span>
+          </span>
+        </a>
+        <button type="button" class="icon-button sidebar__close" data-sidebar-close aria-label="Close navigation">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Main menu">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-link" href="index.html">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="products.html">
+          <i data-lucide="package"></i>
+          <span>Products</span>
+        </a>
+        <a class="nav-link" href="categories.html">
+          <i data-lucide="tags"></i>
+          <span>Categories</span>
+        </a>
+        <a class="nav-link" href="stock-history.html">
+          <i data-lucide="history"></i>
+          <span>Stock history</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="workspace-card">
+          <span class="workspace-card__icon" aria-hidden="true"><i data-lucide="store"></i></span>
+          <div>
+            <p class="workspace-card__name">Northline Coffee</p>
+            <p class="workspace-card__meta">Small business workspace</p>
+          </div>
+        </div>
+        <p class="demo-note" data-demo-only>
+          <span class="status-dot" aria-hidden="true"></span>
+          Demo data stored in this browser
+        </p>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-button topbar__menu" data-sidebar-open
+                  aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb" aria-label="Breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+            <strong>Products</strong>
+          </div>
+        </div>
+        <div class="topbar__actions">
+          <span class="mode-pill" data-mode-pill title="Demo data is stored in this browser">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-mode-label>Demo mode</span>
+          </span>
+          <span class="workspace-avatar" title="Northline Coffee" aria-hidden="true">NC</span>
+        </div>
+      </header>
+
+      <main class="page" id="main-content">
+        <div class="page-header">
+          <div>
+            <p class="page-header__eyebrow">Inventory</p>
+            <h1>Products</h1>
+            <p class="page-header__subtitle">
+              Keep product details, pricing and stock levels in one place.
+            </p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="button button--primary" id="add-product-button">
+              <i data-lucide="plus"></i>
+              Add product
+            </button>
+          </div>
+        </div>
+
+        <section class="card toolbar" aria-label="Product filters">
+          <div class="search-field">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <label class="sr-only" for="product-search">Search products</label>
+            <input type="search" id="product-search" placeholder="Search by product name or SKU…" autocomplete="off">
+          </div>
+          <div class="select-field">
+            <label class="sr-only" for="category-filter">Filter by category</label>
+            <select id="category-filter">
+              <option value="">All categories</option>
+            </select>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </div>
+        </section>
+
+        <article class="card" aria-labelledby="product-table-title">
+          <header class="card__header">
+            <div>
+              <h2 id="product-table-title">Product catalogue</h2>
+              <p class="card__subtitle">Manage pricing, stock levels and product details.</p>
+            </div>
+            <span class="chip" id="product-count" aria-live="polite">Loading…</span>
+          </header>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Products in your inventory with stock status and actions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="numeric">Price</th>
+                  <th scope="col" class="numeric">Qty</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="table-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <header class="modal__header">
+        <div>
+          <p class="modal__eyebrow">Inventory</p>
+          <h2 id="product-modal-title">Add product</h2>
+        </div>
+        <button type="button" class="icon-button" data-modal-close aria-label="Close product dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+
+      <form id="product-form" novalidate>
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="product-name">Product name <span class="field__required" aria-hidden="true">*</span></label>
+              <input type="text" id="product-name" name="name" placeholder="e.g. Espresso Blend 1kg"
+                     maxlength="80" autocomplete="off" required data-autofocus
+                     aria-describedby="product-name-error">
+              <p class="field__error" id="product-name-error" data-error-for="name"></p>
+            </div>
+
+            <div class="field">
+              <label for="product-sku">SKU <span class="field__required" aria-hidden="true">*</span></label>
+              <input type="text" id="product-sku" name="sku" placeholder="e.g. CF-1005"
+                     maxlength="30" autocomplete="off" required aria-describedby="product-sku-hint product-sku-error">
+              <p class="field__hint" id="product-sku-hint">Letters, numbers, hyphens and underscores.</p>
+              <p class="field__error" id="product-sku-error" data-error-for="sku"></p>
+            </div>
+
+            <div class="field">
+              <label for="product-category">Category <span class="field__required" aria-hidden="true">*</span></label>
+              <select id="product-category" name="categoryId" required aria-describedby="product-category-error">
+                <option value="">Select a category</option>
+              </select>
+              <p class="field__error" id="product-category-error" data-error-for="categoryId"></p>
+            </div>
+
+            <div class="field">
+              <label for="product-price">Price <span class="field__required" aria-hidden="true">*</span></label>
+              <div class="input-prefix">
+                <span aria-hidden="true">$</span>
+                <input type="number" id="product-price" name="price" placeholder="0.00"
+                       min="0" step="0.01" inputmode="decimal" required aria-describedby="product-price-error">
+              </div>
+              <p class="field__error" id="product-price-error" data-error-for="price"></p>
+            </div>
+
+            <div class="field">
+              <label for="product-quantity">Quantity <span class="field__required" aria-hidden="true">*</span></label>
+              <input type="number" id="product-quantity" name="quantity" placeholder="0"
+                     min="0" step="1" inputmode="numeric" required aria-describedby="product-quantity-error">
+              <p class="field__error" id="product-quantity-error" data-error-for="quantity"></p>
+            </div>
+
+            <div class="field">
+              <label for="product-min-stock">Minimum stock threshold <span class="field__required" aria-hidden="true">*</span></label>
+              <input type="number" id="product-min-stock" name="minStock" placeholder="0"
+                     min="0" step="1" inputmode="numeric" required aria-describedby="product-min-stock-error">
+              <p class="field__error" id="product-min-stock-error" data-error-for="minStock"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="product-description">Description <span class="field__optional">(optional)</span></label>
+              <textarea id="product-description" name="description" rows="3" maxlength="280"
+                        placeholder="Short product notes, supplier details or storage guidance…"
+                        aria-describedby="product-description-error"></textarea>
+              <p class="field__error" id="product-description-error" data-error-for="description"></p>
+            </div>
+          </div>
+
+          <p class="form-note" data-demo-only>
+            <i data-lucide="info" aria-hidden="true"></i>
+            Demo mode: this product will be saved in this browser, not on a server.
+          </p>
+        </div>
+
+        <footer class="modal__footer">
+          <button type="button" class="button button--ghost" data-modal-close>Cancel</button>
+          <button type="submit" class="button button--primary" id="product-submit">Add product</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/products.js"></script>
+</body>
+</html>

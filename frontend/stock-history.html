@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock History · StockWise</title>
+  <meta name="description" content="Review every stock in and stock out movement recorded in StockWise.">
+  <meta name="theme-color" content="#0c1a2b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="index.html" aria-label="StockWise dashboard">
+          <span class="brand__mark" aria-hidden="true"><i data-lucide="boxes"></i></span>
+          <span>
+            <span class="brand__name">StockWise</span>
+            <span class="brand__tagline">Inventory control</span>
+          </span>
+        </a>
+        <button type="button" class="icon-button sidebar__close" data-sidebar-close aria-label="Close navigation">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Main menu">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-link" href="index.html">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="products.html">
+          <i data-lucide="package"></i>
+          <span>Products</span>
+        </a>
+        <a class="nav-link" href="categories.html">
+          <i data-lucide="tags"></i>
+          <span>Categories</span>
+        </a>
+        <a class="nav-link" href="stock-history.html">
+          <i data-lucide="history"></i>
+          <span>Stock history</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="workspace-card">
+          <span class="workspace-card__icon" aria-hidden="true"><i data-lucide="store"></i></span>
+          <div>
+            <p class="workspace-card__name">Northline Coffee</p>
+            <p class="workspace-card__meta">Small business workspace</p>
+          </div>
+        </div>
+        <p class="demo-note" data-demo-only>
+          <span class="status-dot" aria-hidden="true"></span>
+          Demo data stored in this browser
+        </p>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-button topbar__menu" data-sidebar-open
+                  aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb" aria-label="Breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+            <strong>Stock history</strong>
+          </div>
+        </div>
+        <div class="topbar__actions">
+          <span class="mode-pill" data-mode-pill title="Demo data is stored in this browser">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-mode-label>Demo mode</span>
+          </span>
+          <span class="workspace-avatar" title="Northline Coffee" aria-hidden="true">NC</span>
+        </div>
+      </header>
+
+      <main class="page" id="main-content">
+        <div class="page-header">
+          <div>
+            <p class="page-header__eyebrow">Audit trail</p>
+            <h1>Stock history</h1>
+            <p class="page-header__subtitle">
+              A chronological record of every stock in and stock out movement, with the person responsible.
+            </p>
+          </div>
+        </div>
+
+        <article class="card" aria-labelledby="movement-table-title">
+          <header class="card__header">
+            <div>
+              <h2 id="movement-table-title">Movement log</h2>
+              <p class="card__subtitle">Most recent activity appears first.</p>
+            </div>
+            <span class="chip" id="movement-count" aria-live="polite">Loading…</span>
+          </header>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Stock movements with product, movement type, quantity, date and user</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Movement</th>
+                  <th scope="col" class="numeric">Quantity</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">User</th>
+                </tr>
+              </thead>
+              <tbody id="movements-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/stock-history.js"></script>
+</body>
+</html>

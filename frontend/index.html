@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · StockWise</title>
+  <meta name="description" content="StockWise inventory dashboard: stock value, low stock alerts and recent movement.">
+  <meta name="theme-color" content="#0c1a2b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="index.html" aria-label="StockWise dashboard">
+          <span class="brand__mark" aria-hidden="true"><i data-lucide="boxes"></i></span>
+          <span>
+            <span class="brand__name">StockWise</span>
+            <span class="brand__tagline">Inventory control</span>
+          </span>
+        </a>
+        <button type="button" class="icon-button sidebar__close" data-sidebar-close aria-label="Close navigation">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Main menu">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-link" href="index.html">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="products.html">
+          <i data-lucide="package"></i>
+          <span>Products</span>
+        </a>
+        <a class="nav-link" href="categories.html">
+          <i data-lucide="tags"></i>
+          <span>Categories</span>
+        </a>
+        <a class="nav-link" href="stock-history.html">
+          <i data-lucide="history"></i>
+          <span>Stock history</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="workspace-card">
+          <span class="workspace-card__icon" aria-hidden="true"><i data-lucide="store"></i></span>
+          <div>
+            <p class="workspace-card__name">Northline Coffee</p>
+            <p class="workspace-card__meta">Small business workspace</p>
+          </div>
+        </div>
+        <p class="demo-note" data-demo-only>
+          <span class="status-dot" aria-hidden="true"></span>
+          Demo data stored in this browser
+        </p>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" data-sidebar-overlay hidden></div>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="icon-button topbar__menu" data-sidebar-open
+                  aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb" aria-label="Breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+            <strong>Dashboard</strong>
+          </div>
+        </div>
+        <div class="topbar__actions">
+          <span class="mode-pill" data-mode-pill title="Demo data is stored in this browser">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-mode-label>Demo mode</span>
+          </span>
+          <span class="workspace-avatar" title="Northline Coffee" aria-hidden="true">NC</span>
+        </div>
+      </header>
+
+      <main class="page" id="main-content">
+        <div class="page-header">
+          <div>
+            <p class="page-header__eyebrow">Overview</p>
+            <h1>Dashboard</h1>
+            <p class="page-header__subtitle">
+              A live snapshot of stock health, inventory value and recent movement across your workspace.
+            </p>
+          </div>
+          <div class="page-header__actions">
+            <a class="button button--secondary" href="products.html">
+              <i data-lucide="package-search"></i>
+              Browse products
+            </a>
+          </div>
+        </div>
+
+        <section class="stat-grid" aria-label="Inventory summary">
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total products</span>
+              <span class="icon-tile icon-tile--blue" aria-hidden="true"><i data-lucide="package"></i></span>
+            </div>
+            <p class="stat-card__value" id="stat-total-products">—</p>
+            <p class="stat-card__meta"><strong id="stat-total-categories">—</strong> categories tracked</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total stock value</span>
+              <span class="icon-tile icon-tile--green" aria-hidden="true"><i data-lucide="circle-dollar-sign"></i></span>
+            </div>
+            <p class="stat-card__value" id="stat-total-value">—</p>
+            <p class="stat-card__meta"><strong id="stat-total-units">—</strong> units on hand</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Low-stock items</span>
+              <span class="icon-tile icon-tile--amber" aria-hidden="true"><i data-lucide="trending-down"></i></span>
+            </div>
+            <p class="stat-card__value" id="stat-low-stock">—</p>
+            <p class="stat-card__meta">At or below minimum threshold</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Out-of-stock items</span>
+              <span class="icon-tile icon-tile--red" aria-hidden="true"><i data-lucide="package-x"></i></span>
+            </div>
+            <p class="stat-card__value" id="stat-out-of-stock">—</p>
+            <p class="stat-card__meta">Unavailable to sell</p>
+          </article>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Inventory insights">
+          <article class="card chart-card">
+            <header class="card__header">
+              <div>
+                <h2>Inventory overview</h2>
+                <p class="card__subtitle">Stock value by category</p>
+              </div>
+              <div class="chart-total">
+                <span class="chart-total__label">Total value</span>
+                <span class="chart-total__value" id="chart-total">—</span>
+              </div>
+            </header>
+            <div class="chart" id="inventory-chart" role="img" aria-label="Inventory value by category"></div>
+          </article>
+
+          <article class="card low-stock-card">
+            <header class="card__header">
+              <div>
+                <h2>Low stock products</h2>
+                <p class="card__subtitle">At or below minimum threshold</p>
+              </div>
+              <a class="card__link" href="products.html">
+                View all
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+            </header>
+            <ul class="low-stock-list" id="low-stock-list" aria-live="polite"></ul>
+          </article>
+        </section>
+
+        <section class="card recent-movements-card" aria-labelledby="recent-movements-title">
+          <header class="card__header">
+            <div>
+              <h2 id="recent-movements-title">Recent stock movements</h2>
+              <p class="card__subtitle">Latest stock in and stock out activity</p>
+            </div>
+            <a class="card__link" href="stock-history.html">
+              View history
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+          </header>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">The most recent stock movements in the workspace</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Movement</th>
+                  <th scope="col" class="numeric">Quantity</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">User</th>
+                </tr>
+              </thead>
+              <tbody id="recent-movements-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
